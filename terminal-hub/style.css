@@ -1,0 +1,446 @@
+body{
+margin:0;
+background:black;
+color:#b3ff00;
+font-family:"Courier New", monospace;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow-y:auto;
+overflow-x:hidden;
+
+padding:40px 0;
+
+filter: brightness(1.2) contrast(1.1);
+}
+
+/* hazy blur */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+radial-gradient(
+circle at center,
+rgba(0,255,0,.08),
+rgba(0,0,0,.6)
+);
+
+mix-blend-mode: screen;
+pointer-events:none;
+}
+
+/* scanlines */
+
+body::after{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:
+repeating-linear-gradient(
+to bottom,
+rgba(0,255,0,.07),
+rgba(0,255,0,.07) 1px,
+transparent 2px,
+transparent 4px
+);
+
+pointer-events:none;
+}
+
+/* flicker */
+
+@keyframes flicker{
+0%{opacity:1}
+50%{opacity:.95}
+100%{opacity:1}
+}
+
+.terminal{
+width:95%;
+max-width:900px;
+text-align:center;
+text-shadow:
+0 0 1px #9dff00,
+0 0 3px #8ce201,
+0 0 8px #6daf02;
+animation:flicker .12s infinite;
+filter: blur(.3px);
+box-sizing:border-box;
+margin:auto;
+}
+/* boot phase */
+
+#boot{
+text-align:left;
+font-size:14px;
+white-space:pre-wrap;
+}
+
+/* glitch */
+
+.glitch{
+position:relative;
+display:inline-block;
+color:#b3ff00;
+font-size:28px;
+}
+
+.glitch::before,
+.glitch::after{
+content:attr(data-text);
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+}
+
+.glitch::before{
+color:#d0ff00;
+animation:glitch1 .35s infinite linear alternate-reverse;
+}
+
+.glitch::after{
+color:#e5ff00;
+animation:glitch2 .35s infinite linear alternate-reverse;
+}
+
+@keyframes glitch1{
+0%{transform:translate(-1px,-1px)}
+25%{transform:translate(1px,1px)}
+50%{transform:translate(-1px,1px)}
+75%{transform:translate(1px,-1px)}
+100%{transform:translate(0,0)}
+}
+
+@keyframes glitch2{
+0%{transform:translate(1px,0)}
+25%{transform:translate(-1px,-1px)}
+50%{transform:translate(1px,1px)}
+75%{transform:translate(-1px,1px)}
+100%{transform:translate(0,0)}
+}
+
+/* menu */
+
+.menu{
+display:none;
+flex-direction:column;
+gap:18px;
+margin-top:30px;
+}
+
+.menu button{
+background:#192400;
+border:2px solid #b3ff00;
+color:#b3ff00;
+padding:16px;
+font-size:18px;
+cursor:pointer;
+transition:.2s;
+}
+
+.menu button:hover{
+background:#b3ff00;
+color:black;
+}
+
+/* game screen */
+
+.game-screen{
+display:none;
+margin-top:20px;
+}
+
+.back{
+margin-top:25px;
+border:1px solid #b3ff00;
+padding:10px;
+cursor:pointer;
+}
+
+.typing{
+white-space:pre-line;
+min-height:100px;
+}
+.footer{
+position:fixed;
+bottom:10px;
+width:100%;
+text-align:center;
+font-size:12px;
+color:#b3ff00;
+opacity:0.7;
+
+text-shadow:
+0 0 3px #b3ff00,
+0 0 6px #b3ff00;
+}
+/*aim trainer*/
+.aim-target {
+    transition: transform 0.1s;
+}
+
+.aim-target:hover {
+    transform: scale(1.2);
+}
+/* crosshair cursor */
+#aim-arena {
+    cursor: crosshair;
+}
+/* catacombs game */
+#cat-wrapper{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    margin-top:10px;
+}
+
+#cat-info{
+    width:100%;
+    max-width:640px;
+}
+
+#cat-hud{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    font-size:13px;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+#cat-message{
+    min-height:24px;
+    text-align:center;
+    font-size:14px;
+    margin-bottom:4px;
+}
+
+#cat-start,
+#cat-next,
+#cat-restart{
+    background:#192400;
+    border:2px solid #b3ff00;
+    color:#b3ff00;
+    padding:10px 16px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.2s;
+    font-family:"Courier New", monospace;
+}
+
+#cat-start:hover,
+#cat-next:hover,
+#cat-restart:hover{
+    background:#b3ff00;
+    color:black;
+}
+
+#cat-next:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+#cat-canvas{
+    border:1px solid #b3ff00;
+    margin-top:10px;
+    max-width:100%;
+    background:black;
+    box-shadow:
+    0 0 8px #6daf02,
+    inset 0 0 12px rgba(179,255,0,0.15);
+}
+
+#cat-controls{
+    max-width:640px;
+    font-size:12px;
+    line-height:1.5;
+    text-align:center;
+    opacity:.9;
+}
+
+#start-aim,
+#start-physics,
+#game2-next,
+#game2-restart{
+    background:#192400;
+    border:2px solid #b3ff00;
+    color:#b3ff00;
+    padding:10px 16px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.2s;
+    font-family:"Courier New", monospace;
+}
+
+#start-aim:hover,
+#start-physics:hover,
+#game2-next:hover,
+#game2-restart:hover{
+    background:#b3ff00;
+    color:black;
+}
+
+#game2-next:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+#game2-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:12px;
+}
+/*game action row */
+.game-actions{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:12px;
+    margin-bottom:10px;
+}
+
+#start-aim,
+#start-physics,
+#game2-next,
+#game2-restart,
+#cat-start,
+#cat-next,
+#cat-restart,
+.readme-btn{
+    background:#192400;
+    border:2px solid #b3ff00;
+    color:#b3ff00;
+    padding:10px 16px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.2s;
+    font-family:"Courier New", monospace;
+    box-shadow:
+        0 0 4px rgba(179,255,0,0.25),
+        inset 0 0 4px rgba(179,255,0,0.08);
+}
+
+#start-aim:hover,
+#start-physics:hover,
+#game2-next:hover,
+#game2-restart:hover,
+#cat-start:hover,
+#cat-next:hover,
+#cat-restart:hover,
+.readme-btn:hover{
+    background:#b3ff00;
+    color:black;
+    box-shadow:
+        0 0 8px rgba(179,255,0,0.5),
+        0 0 16px rgba(179,255,0,0.2);
+}
+
+#game2-next:disabled,
+#cat-next:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+    box-shadow:none;
+}
+
+/*README*/
+.readme-box{
+    margin:20px auto 0 auto;
+    width:100%;
+    max-width:100%;
+    box-sizing:border-box;
+    text-align:left;
+    border:1px solid #b3ff00;
+    background:rgba(10,20,0,0.9);
+    padding:16px;
+    box-shadow:
+        0 0 8px #6daf02,
+        inset 0 0 10px rgba(179,255,0,0.15);
+    line-height:1.6;
+    overflow-wrap:break-word;
+    word-wrap:break-word;
+    white-space:normal;
+}
+
+.readme-box h3{
+    margin-top:0;
+    margin-bottom:10px;
+    color:#dfff7a;
+    text-shadow:0 0 4px #b3ff00;
+}
+
+.readme-box p{
+    margin:8px 0;
+}
+/* mobile dpad controls*/
+
+#cat-mobile-controls{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:15px;
+    gap:8px;
+}
+#cat-mobile-controls div{
+    display:flex;
+    gap:8px;
+}
+
+/* buttons */
+#cat-mobile-controls button{
+    background:#192400;
+    border:2px solid #b3ff00;
+    color:#b3ff00;
+    width:50px;
+    height:50px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.15s;
+    font-family:"Courier New", monospace;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow: 0 0 4px rgba(179,255,0,0.25), inset 0 0 4px rgba(179,255,0,0.1);
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* hover (desktop) */
+#cat-mobile-controls button:hover{
+    background:#b3ff00;
+    color:black;
+    box-shadow:
+        0 0 8px rgba(179,255,0,0.6),
+        0 0 16px rgba(179,255,0,0.3);
+}
+
+/* active */
+#cat-mobile-controls button:active{
+    transform:scale(0.9);
+    box-shadow:
+        0 0 4px rgba(179,255,0,0.8),
+        inset 0 0 8px rgba(0,0,0,0.6);
+}
